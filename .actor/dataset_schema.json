@@ -1,0 +1,125 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "status": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "status",
+        "example": "ok"
+      },
+      "rank": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "rank",
+        "example": 1
+      },
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "id",
+        "example": "2"
+      },
+      "text": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "text",
+        "example": "Project Apollo uses PostgreSQL 15 for the database"
+      },
+      "tags": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "tags",
+        "example": [
+          "project"
+        ]
+      },
+      "score": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "score",
+        "example": 0.8352
+      },
+      "matchedTerms": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "matchedTerms",
+        "example": [
+          "database"
+        ]
+      },
+      "message": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "message",
+        "example": ""
+      }
+    },
+    "required": [],
+    "additionalProperties": true
+  },
+  "views": {
+    "overview": {
+      "title": "Results",
+      "transformation": {
+        "fields": [
+          "status",
+          "rank",
+          "id",
+          "text",
+          "tags",
+          "score",
+          "matchedTerms",
+          "message"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "status": {
+            "label": "status"
+          },
+          "rank": {
+            "label": "rank"
+          },
+          "id": {
+            "label": "id"
+          },
+          "text": {
+            "label": "text"
+          },
+          "tags": {
+            "label": "tags"
+          },
+          "score": {
+            "label": "score"
+          },
+          "matchedTerms": {
+            "label": "matchedTerms"
+          },
+          "message": {
+            "label": "message"
+          }
+        }
+      }
+    }
+  }
+}
