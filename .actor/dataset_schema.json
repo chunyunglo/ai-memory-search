@@ -1,0 +1,93 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "status": {
+        "description": "status",
+        "example": "ok"
+      },
+      "rank": {
+        "description": "rank",
+        "example": 1
+      },
+      "id": {
+        "description": "id",
+        "example": "2"
+      },
+      "text": {
+        "description": "text",
+        "example": "Project Apollo uses PostgreSQL 15 for the database"
+      },
+      "tags": {
+        "description": "tags",
+        "example": [
+          "project"
+        ]
+      },
+      "score": {
+        "description": "score",
+        "example": 0.8352
+      },
+      "matchedTerms": {
+        "description": "matchedTerms",
+        "example": [
+          "database"
+        ]
+      },
+      "message": {
+        "description": "message",
+        "example": ""
+      }
+    },
+    "required": [],
+    "additionalProperties": true
+  },
+  "views": {
+    "overview": {
+      "title": "Results",
+      "transformation": {
+        "fields": [
+          "status",
+          "rank",
+          "id",
+          "text",
+          "tags",
+          "score",
+          "matchedTerms",
+          "message"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "status": {
+            "label": "status"
+          },
+          "rank": {
+            "label": "rank"
+          },
+          "id": {
+            "label": "id"
+          },
+          "text": {
+            "label": "text"
+          },
+          "tags": {
+            "label": "tags"
+          },
+          "score": {
+            "label": "score"
+          },
+          "matchedTerms": {
+            "label": "matchedTerms"
+          },
+          "message": {
+            "label": "message"
+          }
+        }
+      }
+    }
+  }
+}
