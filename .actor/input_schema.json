@@ -1,0 +1,72 @@
+{
+  "title": "AI Memory Search and Recall API",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "memories": {
+      "title": "Memories",
+      "type": "array",
+      "editor": "json",
+      "description": "List of memories to search, max 5000 items, max 20000 characters each. Each item is either a plain string or an object {\"text\": \"...\", \"tags\": [\"a\", \"b\"], \"id\": \"optional\"}. If id is missing the 1-based position is used.",
+      "prefill": [
+        {
+          "id": "1",
+          "text": "User prefers dark mode and uses VS Code",
+          "tags": [
+            "preferences"
+          ]
+        },
+        {
+          "id": "2",
+          "text": "Project Apollo uses PostgreSQL 15 for the database",
+          "tags": [
+            "project"
+          ]
+        },
+        {
+          "id": "3",
+          "text": "Decision: deploy on Fly.io instead of AWS",
+          "tags": [
+            "decisions",
+            "project"
+          ]
+        },
+        {
+          "id": "4",
+          "text": "Team standup is every weekday at 9am",
+          "tags": [
+            "team"
+          ]
+        }
+      ]
+    },
+    "query": {
+      "title": "Query",
+      "type": "string",
+      "editor": "textarea",
+      "description": "What to recall, plain text, max 2000 characters. Matching is by whole words, case-insensitive.",
+      "prefill": "which database do we use"
+    },
+    "topK": {
+      "title": "Max results",
+      "type": "integer",
+      "editor": "number",
+      "description": "Maximum number of matching memories to return, 1 to 50.",
+      "default": 5,
+      "prefill": 5
+    },
+    "tags": {
+      "title": "Required tags",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Optional. Only memories that carry ALL of these tags are searched (case-insensitive). Leave empty to search everything.",
+      "prefill": [
+        "project"
+      ]
+    }
+  },
+  "required": [
+    "memories",
+    "query"
+  ]
+}

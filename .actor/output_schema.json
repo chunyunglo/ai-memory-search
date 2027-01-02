@@ -1,0 +1,13 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Output of AI Memory Search and Recall API",
+  "description": "Rank saved notes, preferences and project decisions against a question with BM25 and return the best matches for Claude, ChatGPT, Cursor or any MCP agent. Stateless, you pass the memories in.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Results",
+      "description": "One row per processed input",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

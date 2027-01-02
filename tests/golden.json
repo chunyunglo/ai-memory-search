@@ -1,0 +1,16 @@
+[
+ {"input": {"memories": [{"id": "1", "text": "User prefers dark mode and uses VS Code", "tags": ["preferences"]}, {"id": "2", "text": "Project Apollo uses PostgreSQL 15 for the database", "tags": ["project"]}, {"id": "3", "text": "Decision: deploy on Fly.io instead of AWS", "tags": ["decisions", "project"]}, {"id": "4", "text": "Team standup is every weekday at 9am", "tags": ["team"]}], "query": "which database"},
+  "expected": {"rows": 1, "equals": [{"status": "ok", "rank": 1, "id": "2"}], "contains": [{"text": "PostgreSQL"}]}},
+ {"input": {"memories": [{"id": "1", "text": "User prefers dark mode and uses VS Code", "tags": ["preferences"]}, {"id": "2", "text": "Project Apollo uses PostgreSQL 15 for the database", "tags": ["project"]}, {"id": "3", "text": "Decision: deploy on Fly.io instead of AWS", "tags": ["decisions", "project"]}, {"id": "4", "text": "Team standup is every weekday at 9am", "tags": ["team"]}], "query": "DEPLOY"},
+  "expected": {"rows": 1, "equals": [{"status": "ok", "id": "3"}], "contains": [{"text": "Fly.io"}]}},
+ {"input": {"memories": [{"id": "1", "text": "User prefers dark mode and uses VS Code", "tags": ["preferences"]}, {"id": "2", "text": "Project Apollo uses PostgreSQL 15 for the database", "tags": ["project"]}, {"id": "3", "text": "Decision: deploy on Fly.io instead of AWS", "tags": ["decisions", "project"]}, {"id": "4", "text": "Team standup is every weekday at 9am", "tags": ["team"]}], "query": "deploy", "tags": ["Project"]},
+  "expected": {"rows": 1, "equals": [{"status": "ok", "id": "3"}]}},
+ {"input": {"memories": [{"id": "1", "text": "User prefers dark mode and uses VS Code", "tags": ["preferences"]}, {"id": "2", "text": "Project Apollo uses PostgreSQL 15 for the database", "tags": ["project"]}, {"id": "3", "text": "Decision: deploy on Fly.io instead of AWS", "tags": ["decisions", "project"]}, {"id": "4", "text": "Team standup is every weekday at 9am", "tags": ["team"]}], "query": "database", "tags": ["decisions"]},
+  "expected": {"rows": 1, "equals": [{"status": "not_found"}]}},
+ {"input": {"memories": ["alpha beta", "gamma delta", "epsilon zeta", "eta theta"], "query": "gamma"},
+  "expected": {"rows": 1, "equals": [{"status": "ok", "id": "2", "text": "gamma delta"}]}},
+ {"input": {"memories": ["alpha beta", "gamma delta", "epsilon zeta", "eta theta"], "query": "kappa"},
+  "expected": {"rows": 1, "equals": [{"status": "not_found"}]}},
+ {"input": {"memories": [{"id": "1", "text": "User prefers dark mode and uses VS Code"}, {"id": "2", "text": "Project Apollo uses PostgreSQL 15 for the database"}, {"id": "3", "text": "Decision: deploy on Fly.io instead of AWS"}, {"id": "4", "text": "Team standup is every weekday at 9am"}], "query": "uses", "topK": 1},
+  "expected": {"rows": 1, "equals": [{"status": "ok", "rank": 1, "id": "1"}]}}
+]
